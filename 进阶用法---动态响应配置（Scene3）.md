@@ -12,12 +12,11 @@
 3. 打开 Scene的 **[性能调节]** 开关
 
 ### 方式2：配置集成
-- 工作原理：微工具箱通过``getprop ro.board.platform``获取soc信息，并检查应用包assets目录下是否有同名的配置文件夹，你可以通过``adb``命令或``终端模拟器``执行该命令，来查看你的设备soc名称。
-
-1. 解压微工具箱apk文件，进入assets目录。可以看到，里面已经有msm8896、msm8898、exynos5等文件夹，这是为不同soc定制的性能配置文件。除此外，还有一个``powercfg-template``文件夹，这就是预先准备好的配置模板，你可以在模板的基础上加以修改，根据你的调频代码编写经验，或者参考其它soc的配置代码。
-2. 微工具箱允许你定义两组配置文件，用户可以在“性能配置-设置”里切换配置文件。``conservative-base.sh、conservative.sh``理解为“偏重省电”选项的配置，``active-base.sh、active.sh``为“性能优先”的配置。``active-base.sh`` 会随同 ``active.sh``提取，但不会主动执行。
-3. 按照soc名称放置配置文件，如：骁龙820设备执行``getprop ro.board.platform``显示``msm8996``，因此配置文件放在``assets/msm8898``目录中
-4. 重新打包（使用zip方式压缩即可，压缩完后.zip后缀改为.apk），对apk进行签名，然后安装即可。后续使用方式参考 方式1 的 步骤3-5。
+1. 通过 ``getprop ro.board.platform`` 命令查看soc名称
+2. 在应用源码或apk包 ``assets/powercfg`` 下创建与soc同名的文件夹
+   > 如：骁龙820设备执行``getprop ro.board.platform``显示``msm8996``，因此配置文件放在``assets/msm8898``目录中
+3. 根据 ``powercfg-template`` 的示例，完成四个文件的编写
+4. 源码编译或重新打包apk
 
 ### 脚本格式
 - 配置脚本，需要响应 `init` `powersave` `balance` `performance` `fast` 五个动作
